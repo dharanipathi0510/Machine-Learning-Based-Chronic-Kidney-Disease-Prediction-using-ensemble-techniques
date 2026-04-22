@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CKD Result</title>
+
+    <style>
+        body {
+            background-image: url("https://raw.githubusercontent.com/SagarDhandare/Chronic-Kidney-Disease-Prediction-Project/main/kidney.jpg");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 60px;
+        }
+
+        .box {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255,255,255,0.85);
+            display: inline-block;
+            border-radius: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            font-size: 18px;
+            color: rgb(3, 3, 125);
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Chronic Kidney Disease Prediction</h1>
+
+<div class="box">
+
+    {% if prediction == 1 %}
+        <h2 style="color:red;">⚠️ CKD Detected</h2>
+        <h3>Risk: {{ probability }}%</h3>
+
+    {% elif prediction == 0 %}
+        <h2 style="color:green;">✅ No CKD</h2>
+        <h3>Confidence: {{ probability }}%</h3>
+
+    {% else %}
+        <h2 style="color:orange;">Invalid Input! Please enter correct values.</h2>
+    {% endif %}
+
+    <br><br>
+    <a href="{{ url_for('home') }}">⬅ Check another patient</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CKD Prediction</title>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 class="heading_font">Chronic Kidney Disease Prediction</h2>
+</div>
+
+<div class="ml-container">
+
+    <form action="{{ url_for('predict') }}" method="POST">
+
+        <h3>Specific Gravity</h3>
+        <input type="number" step="0.001" name="sg" placeholder="Ex: 1.020" required>
+
+        <h3>Hemoglobin (g/dL)</h3>
+        <input type="number" step="0.1" name="hemo" placeholder="Ex: 13.5" required>
+
+        <h3>Red Blood Cell Count</h3>
+        <input type="number" step="0.1" name="rbcc" placeholder="Ex: 4.5" required>
+
+        <h3>Hypertension (0 = No, 1 = Yes)</h3>
+        <select name="htn">
+            <option value="1">1</option>
+            <option value="0">0</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Predict</button>
+
+        <br><br>
+        <p>©2026 Dharani - CKD ML Project</p>
+
+    </form>
+</div>
+
+<style>
+body {
+    background-image: url("https://raw.githubusercontent.com/SagarDhandare/Chronic-Kidney-Disease-Prediction-Project/main/kidney.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: Arial;
+    text-align: center;
+}
+
+.heading_font {
+    color: black;
+    font-size: 40px;
+    margin-top: 30px;
+}
+
+input, select {
+    border-radius: 10px;
+    height: 35px;
+    width: 250px;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    width: 150px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+</style>
+
+</body>
+</html>
